@@ -193,52 +193,6 @@
     @apply border-2 border-primary/50 text-primary hover:border-primary hover:bg-primary/10 hover:text-primary font-semibold px-6 py-3 rounded-lg backdrop-blur-sm transition-all duration-300;
   }
 
-  /* Button Animation Variants */
-  .btn-sweep-right {
-    @apply relative overflow-hidden bg-primary text-primary-foreground font-semibold px-8 py-4 rounded-xl shadow-lg transition-all duration-300;
-  }
-
-  .btn-sweep-right::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.6s;
-  }
-
-  .btn-sweep-right:hover::before {
-    left: 100%;
-  }
-
-  .btn-sweep-right:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  }
-
-  .btn-bounce-bottom {
-    @apply relative border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-medium px-6 py-3 rounded-lg transition-all duration-300;
-    animation: none;
-  }
-
-  .btn-bounce-bottom:hover {
-    animation: bounceBottom 0.6s ease-in-out;
-  }
-
-  @keyframes bounceBottom {
-    0%, 20%, 50%, 80%, 100% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-8px);
-    }
-    60% {
-      transform: translateY(-4px);
-    }
-  }
-
   /* Grid Animations */
   .grid-fade-in {
     @apply opacity-0 translate-y-8 transition-all duration-700;
@@ -560,117 +514,13 @@
     }
   }
 
-  /* Professional Timeline Animations */
-  @keyframes timeline-progress {
-    0% {
-      transform: translateY(100%);
-    }
-    100% {
-      transform: translateY(-100%);
-    }
-  }
-
-  @keyframes timeline-particle {
-    0% {
-      transform: translateY(100vh);
-      opacity: 0;
-    }
-    10% {
-      opacity: 1;
-    }
-    90% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(-50px);
-      opacity: 0;
-    }
-  }
-
-  @keyframes dot-bounce {
-    0%, 20%, 50%, 80%, 100% {
-      transform: translateY(0) scale(1);
-    }
-    40% {
-      transform: translateY(-8px) scale(1.1);
-    }
-    60% {
-      transform: translateY(-4px) scale(1.05);
-    }
-  }
-
-  @keyframes icon-bounce {
-    0%, 100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-4px) rotate(5deg);
-    }
-  }
-
-  @keyframes founders-appear {
-    0% {
-      transform: scale(0) rotate(-180deg);
-      opacity: 0;
-    }
-    50% {
-      transform: scale(1.2) rotate(-90deg);
-      opacity: 0.7;
-    }
-    100% {
-      transform: scale(1) rotate(0deg);
-      opacity: 1;
-    }
-  }
-
-  @keyframes title-reveal {
-    0% {
-      transform: translateX(-20px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes text-slide-up {
-    0% {
-      transform: translateY(20px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes content-fade-in {
-    0% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
+  /* Flutuação e giro lentos (classe .float e avatar) */
   @keyframes float {
     0%, 100% {
       transform: translateY(0px) rotate(0deg);
     }
     50% {
       transform: translateY(-10px) rotate(5deg);
-    }
-  }
-
-  @keyframes float-delayed {
-    0%, 100% {
-      transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-8px) rotate(-3deg);
     }
   }
 
@@ -683,321 +533,13 @@
     }
   }
 
-  @keyframes founders-section {
-    0% {
-      transform: translateY(30px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes pedro-appear {
-    0% {
-      transform: scale(0) translateX(-50px) rotate(-90deg);
-      opacity: 0;
-      filter: blur(8px);
-    }
-    60% {
-      transform: scale(1.1) translateX(-10px) rotate(10deg);
-      opacity: 0.9;
-      filter: blur(1px);
-    }
-    100% {
-      transform: scale(1) translateX(0) rotate(0deg);
-      opacity: 1;
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes gustavo-appear {
-    0% {
-      transform: scale(0) translateX(50px) rotate(90deg);
-      opacity: 0;
-      filter: blur(8px);
-    }
-    60% {
-      transform: scale(1.1) translateX(10px) rotate(-10deg);
-      opacity: 0.9;
-      filter: blur(1px);
-    }
-    100% {
-      transform: scale(1) translateX(0) rotate(0deg);
-      opacity: 1;
-      filter: blur(0px);
-    }
-  }
-
   /* Animation classes */
-  .animate-timeline-progress {
-    animation: timeline-progress 8s ease-in-out infinite;
-  }
-
-  .animate-timeline-particle {
-    animation: timeline-particle linear infinite;
-  }
-
-  .animate-dot-bounce {
-    animation: dot-bounce 1.5s ease-out;
-  }
-
-  .animate-icon-bounce {
-    animation: icon-bounce 1s ease-out 0.3s;
-  }
-
-  .animate-founders-appear {
-    animation: founders-appear 1s ease-out 0.5s forwards;
-  }
-
-  .animate-title-reveal {
-    animation: title-reveal 0.8s ease-out 0.2s forwards;
-  }
-
-  .animate-text-slide-up {
-    animation: text-slide-up 0.6s ease-out 0.4s forwards;
-  }
-
-  .animate-content-fade-in {
-    animation: content-fade-in 0.8s ease-out 0.6s forwards;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-float-delayed {
-    animation: float-delayed 8s ease-in-out infinite 2s;
-  }
-
   .animate-spin-slow {
     animation: spin-slow 3s linear infinite;
   }
 
-  .animate-founders-section {
-    animation: founders-section 1.2s ease-out 0.4s forwards;
-  }
-
-  .animate-pedro-appear {
-    animation: pedro-appear 1.5s ease-out 0.6s forwards;
-  }
-
-  .animate-gustavo-appear {
-    animation: gustavo-appear 1.5s ease-out 1s forwards;
-  }
-
-  /* Timeline Progress Animation */
-  @keyframes timeline-progress-flow {
-    0% {
-      background-position: 0% 0%;
-      opacity: 0.8;
-    }
-    50% {
-      background-position: 100% 50%;
-      opacity: 1;
-    }
-    100% {
-      background-position: 200% 100%;
-      opacity: 0.8;
-    }
-  }
-
-  .timeline-progress-flow {
-    animation: timeline-progress-flow 3s ease-in-out infinite;
-    background-size: 200% 200%;
-  }
-
-  /* Values Cards Animations */
-  @keyframes card-float-in {
-    0% {
-      opacity: 0;
-      transform: translateY(60px) scale(0.8);
-      filter: blur(10px);
-    }
-    50% {
-      opacity: 0.7;
-      transform: translateY(-10px) scale(1.05);
-      filter: blur(2px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0px) scale(1);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes pillar-rise {
-    0% {
-      opacity: 0;
-      transform: translateY(40px) scale(0.9);
-    }
-    50% {
-      opacity: 0.8;
-      transform: translateY(-5px) scale(1.02);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0px) scale(1);
-    }
-  }
-
-  @keyframes orbital-spin {
-    0% {
-      transform: rotate(0deg) scale(1);
-    }
-    50% {
-      transform: rotate(180deg) scale(1.1);
-    }
-    100% {
-      transform: rotate(360deg) scale(1);
-    }
-  }
-
-  @keyframes glow-pulse {
-    0%, 100% {
-      box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.2);
-      filter: brightness(1);
-    }
-    50% {
-      box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.4);
-      filter: brightness(1.2);
-    }
-  }
-
-  @keyframes light-beam {
-    0% {
-      opacity: 0;
-      transform: translateY(10px) scaleY(0.5);
-    }
-    50% {
-      opacity: 1;
-      transform: translateY(0px) scaleY(1);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-10px) scaleY(0.5);
-    }
-  }
-
-  .animate-card-float-in {
-    animation: card-float-in 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-pillar-rise {
-    animation: pillar-rise 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-orbital-spin {
-    animation: orbital-spin 20s linear infinite;
-  }
-
-  .animate-glow-pulse {
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-
-  .animate-light-beam {
-    animation: light-beam 2s ease-in-out infinite;
-  }
-
   .animate-spin-slow {
     animation: spin 8s linear infinite;
-  }
-
-  /* Enhanced Pillar Responsive Utilities */
-  @keyframes float-particle {
-    0%, 100% {
-      transform: translateY(0) scale(1);
-      opacity: 0.4;
-    }
-    50% {
-      transform: translateY(-12px) scale(1.2);
-      opacity: 0.8;
-    }
-  }
-
-  @keyframes pillar-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
-    }
-    50% {
-      box-shadow: 0 0 40px rgba(139, 92, 246, 0.2), 0 0 60px rgba(139, 92, 246, 0.1);
-    }
-  }
-
-  .animate-float-particle {
-    animation: float-particle 3s ease-in-out infinite;
-  }
-
-  .animate-pillar-glow {
-    animation: pillar-glow 4s ease-in-out infinite;
-  }
-
-  /* Responsive pillar utilities */
-  @media (max-width: 768px) {
-    .pillar-responsive {
-      width: 3rem !important; /* 48px */
-      height: 12rem !important; /* 192px */
-    }
-    
-    .pillar-icon-responsive {
-      width: 1rem !important;
-      height: 1rem !important;
-    }
-    
-    .pillar-capital-responsive {
-      width: 4rem !important;
-      height: 1.5rem !important;
-    }
-    
-    .pillar-base-responsive {
-      width: 3.5rem !important;
-      height: 0.75rem !important;
-    }
-  }
-
-  @media (min-width: 769px) and (max-width: 1024px) {
-    .pillar-responsive {
-      width: 3.5rem !important; /* 56px */
-      height: 14rem !important; /* 224px */
-    }
-    
-    .pillar-icon-responsive {
-      width: 1.5rem !important;
-      height: 1.5rem !important;
-    }
-    
-    .pillar-capital-responsive {
-      width: 5rem !important;
-      height: 2rem !important;
-    }
-    
-    .pillar-base-responsive {
-      width: 4rem !important;
-      height: 1rem !important;
-    }
-  }
-
-  @media (min-width: 1025px) {
-    .pillar-responsive {
-      width: 4rem !important; /* 64px */
-      height: 16rem !important; /* 256px */
-    }
-    
-    .pillar-icon-responsive {
-      width: 1.5rem !important;
-      height: 1.5rem !important;
-    }
-    
-    .pillar-capital-responsive {
-      width: 6rem !important;
-      height: 2.5rem !important;
-    }
-    
-    .pillar-base-responsive {
-      width: 5rem !important;
-      height: 1rem !important;
-    }
   }
 
   /* Gradient utilities */
@@ -1046,5 +588,1288 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Linha do tempo da página Sobre (src/components/sobre/LinhaDoTempo.tsx).
+   Estados vêm de data-atributos no <li>: data-visivel (card entrou na tela),
+   data-alcancado (a ponta da linha passou pela bolinha) e data-atual (último
+   marco alcançado). Só opacity e transform são animados, para rolar liso.
+   --------------------------------------------------------------------------- */
+
+/* Preenchimento da linha: a escala é controlada pelo scroll (JS) */
+.linha-tempo-preenchimento {
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Ponta da linha */
+.linha-tempo-cabeca {
+  box-shadow: 0 0 10px 2px hsl(var(--primary) / 0.9), 0 0 26px 8px hsl(var(--primary) / 0.35);
+  animation: linha-tempo-respira 2.4s ease-in-out infinite;
+}
+
+@keyframes linha-tempo-respira {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* Bolinhas: apagadas até a linha chegar; destaque fica cheia, as outras vazadas */
+.linha-tempo-bolinha {
+  position: relative;
+  color: hsl(var(--muted-foreground) / 0.7);
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  transform: scale(0.86);
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.6s ease;
+}
+
+[data-alcancado="true"] .linha-tempo-bolinha {
+  transform: scale(1);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 6px hsl(var(--primary) / 0.12), 0 0 22px hsl(var(--primary) / 0.35);
+}
+
+[data-alcancado="true"] .linha-tempo-bolinha-destaque {
+  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--primary));
+  box-shadow: 0 0 0 7px hsl(var(--primary) / 0.16), 0 0 30px hsl(var(--primary) / 0.55);
+}
+
+/* Onda que sai da bolinha uma vez, quando ela acende */
+.linha-tempo-onda {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary) / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-alcancado="true"] .linha-tempo-onda {
+  animation: linha-tempo-onda 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes linha-tempo-onda {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.3); }
+}
+
+/* Traço da bolinha até o card: se desenha a partir da bolinha */
+.linha-tempo-conector {
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.85), hsl(var(--primary) / 0.15));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+@media (min-width: 768px) {
+  .linha-tempo-conector-esquerda {
+    background: linear-gradient(270deg, hsl(var(--primary) / 0.85), hsl(var(--primary) / 0.15));
+    transform-origin: right center;
+  }
+}
+
+[data-alcancado="true"] .linha-tempo-conector {
+  transform: scaleX(1);
+}
+
+/* Card: nasce do lado da linha e assenta no lugar */
+.linha-tempo-card {
+  --lt-x: -20px;
+  opacity: 0;
+  transform: translate3d(var(--lt-x), 28px, 0) scale(0.985);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  .linha-tempo-card-esquerda { --lt-x: 32px; }
+  .linha-tempo-card-direita { --lt-x: -32px; }
+}
+
+[data-visivel="true"] .linha-tempo-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* Conteúdo do card em cascata (--ordem vem do componente) */
+.linha-tempo-surge {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(120ms + var(--ordem, 0) * 80ms);
+}
+
+[data-visivel="true"] .linha-tempo-surge {
+  opacity: 1;
+  transform: none;
+}
+
+/* Card: elevação no hover, realce quando é o marco atual e luz que segue o mouse */
+.linha-tempo-artigo {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s ease,
+    border-color 0.6s ease;
+}
+
+.linha-tempo-artigo:hover {
+  transform: translateY(-4px);
+}
+
+[data-atual="true"] .linha-tempo-artigo {
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 24px 60px -28px hsl(var(--primary) / 0.55);
+}
+
+.linha-tempo-holofote {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--primary) / 0.12), transparent 65%);
+}
+
+.linha-tempo-artigo:hover .linha-tempo-holofote {
+  opacity: 1;
+}
+
+.linha-tempo-icone {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+[data-alcancado="true"] .linha-tempo-icone {
+  background-color: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+}
+
+/* Número grande do outro lado da linha */
+.linha-tempo-eco {
+  opacity: 0;
+  transition: opacity 1s ease 0.2s;
+}
+
+[data-visivel="true"] .linha-tempo-eco {
+  opacity: 1;
+}
+
+.linha-tempo-numero {
+  color: transparent;
+  background: linear-gradient(180deg, hsl(var(--primary) / 0.18), transparent 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.5px hsl(var(--primary) / 0.28);
+  transition: -webkit-text-stroke-color 0.6s ease;
+}
+
+[data-atual="true"] .linha-tempo-numero {
+  -webkit-text-stroke-color: hsl(var(--primary) / 0.7);
+}
+
+/* Símbolo de parceria dos fundadores: se desenha quando o card aparece */
+.linha-tempo-infinito path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.7s,
+    opacity 0.3s ease 0.7s;
+}
+
+[data-visivel="true"] .linha-tempo-infinito path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* Fim da linha e convite final */
+.linha-tempo-fim {
+  background-color: hsl(var(--background));
+  border: 2px solid hsl(var(--primary) / 0.45);
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.6s ease;
+}
+
+.linha-tempo-fim[data-alcancado="true"] {
+  background-color: hsl(var(--accent));
+  border-color: hsl(var(--accent));
+  box-shadow: 0 0 0 6px hsl(var(--accent) / 0.12), 0 0 22px hsl(var(--accent) / 0.45);
+}
+
+.linha-tempo-proximo {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.linha-tempo-proximo[data-visivel="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha-tempo-card,
+  .linha-tempo-surge,
+  .linha-tempo-eco,
+  .linha-tempo-proximo {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .linha-tempo-conector,
+  .linha-tempo-bolinha,
+  .linha-tempo-icone,
+  .linha-tempo-artigo,
+  .linha-tempo-fim {
+    transition: none;
+  }
+
+  .linha-tempo-artigo:hover {
+    transform: none;
+  }
+
+  .linha-tempo-onda,
+  .linha-tempo-cabeca {
+    animation: none;
+  }
+
+  .linha-tempo-infinito path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Pilares da página Sobre (src/components/sobre/Pilares.tsx).
+   Cada pilar é um tubo de vidro com líquido. Estados: data-visivel e
+   data-em-tela na grade, data-ativo no pilar (celular) e :hover (computador).
+   As cores vêm de --pilar e --pilar-claro (HSL), definidas no componente.
+   Nível do líquido = deslocamento de .pilar-nivel (entrada) + .pilar-liquido
+   (repouso/cheio); só transform é animado.
+   --------------------------------------------------------------------------- */
+
+.pilar {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.7s ease-out var(--atraso, 0ms),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--atraso, 0ms);
+}
+
+[data-visivel="true"] .pilar {
+  opacity: 1;
+  transform: none;
+}
+
+.pilar-icone {
+  color: hsl(var(--pilar-claro));
+  border-color: hsl(var(--pilar) / 0.3);
+  background: radial-gradient(circle at 50% 30%, hsl(var(--pilar) / 0.24), hsl(var(--pilar) / 0.06) 70%);
+  box-shadow: 0 10px 28px -14px hsl(var(--pilar) / 0.6);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.pilar-tubo {
+  border-color: hsl(0 0% 100% / 0.12);
+  background: linear-gradient(180deg, hsl(var(--pilar) / 0.12), hsl(var(--pilar) / 0.04) 55%, hsl(var(--pilar) / 0.1));
+  box-shadow: 0 18px 40px -26px hsl(var(--pilar) / 0.5);
+  transition: border-color 0.8s ease, box-shadow 0.9s ease;
+}
+
+/* Entrada: o líquido sobe do vazio até o repouso, um pilar depois do outro */
+.pilar-nivel {
+  transform: translate3d(0, 40%, 0);
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--atraso, 0ms) + 300ms);
+}
+
+[data-visivel="true"] .pilar-nivel {
+  transform: none;
+}
+
+/* Repouso em cerca de 1/3; cheio no hover (computador) ou no meio da tela (celular).
+   A transição de subida fica no estado cheio e a de descida no repouso. */
+.pilar-liquido {
+  transform: translate3d(0, 66%, 0);
+  transition: transform 1.2s cubic-bezier(0.45, 0, 0.55, 1);
+  will-change: transform;
+}
+
+.pilar:hover .pilar-liquido,
+.pilar[data-ativo="true"] .pilar-liquido {
+  transform: translate3d(0, 9%, 0);
+  transition: transform 1.6s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+/* Corpo e ondas num grupo com opacidade única: sem emenda entre a onda e o corpo */
+.pilar-massa {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+}
+
+.pilar-corpo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, hsl(var(--pilar-claro)) 0%, hsl(var(--pilar)) 45%, hsl(var(--pilar) / 0.8) 100%);
+}
+
+.pilar-onda {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 200%;
+  height: 12px;
+  margin-bottom: -1px;
+  fill: hsl(var(--pilar-claro));
+  animation: pilar-onda 3.6s linear infinite;
+}
+
+.pilar-onda-tras {
+  height: 15px;
+  opacity: 0.45;
+  animation-duration: 5.4s;
+  animation-direction: reverse;
+  animation-delay: -2s;
+}
+
+@keyframes pilar-onda {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Bolhas: sempre andando, mas só aparecem com o pilar cheio */
+.pilar-bolhas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.pilar:hover .pilar-bolhas,
+.pilar[data-ativo="true"] .pilar-bolhas {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+
+.pilar-bolha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: var(--t);
+  animation: pilar-bolha var(--d) cubic-bezier(0.4, 0, 1, 1) var(--b) infinite;
+}
+
+.pilar-bolha::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--t);
+  height: var(--t);
+  border-radius: 9999px;
+  background: hsl(0 0% 100% / 0.75);
+}
+
+@keyframes pilar-bolha {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.5; }
+  100% { transform: translate3d(0, -76%, 0); opacity: 0; }
+}
+
+[data-em-tela="false"] .pilar-onda,
+[data-em-tela="false"] .pilar-bolha {
+  animation-play-state: paused;
+}
+
+/* Vidro: sombra nas bordas (volume de cilindro), reflexo vertical e marcas de medida */
+.pilar-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, hsl(0 0% 0% / 0.3), transparent 28%, transparent 64%, hsl(0 0% 0% / 0.34));
+  pointer-events: none;
+}
+
+.pilar-reflexo {
+  position: absolute;
+  top: 6px;
+  bottom: 8px;
+  left: 16%;
+  width: 14%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.16), hsl(0 0% 100% / 0.04) 65%, transparent);
+  pointer-events: none;
+}
+
+.pilar-marca {
+  position: absolute;
+  right: 0;
+  width: 26%;
+  height: 1px;
+  background: hsl(0 0% 100% / 0.22);
+  pointer-events: none;
+}
+
+/* Reflexo colorido no chão, embaixo da base */
+.pilar-chao {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 9rem;
+  height: 2.25rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, hsl(var(--pilar) / 0.5), transparent);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.pilar-titulo {
+  transition: color 0.5s ease;
+}
+
+.pilar-selo {
+  color: hsl(var(--pilar-claro));
+  border-color: hsl(var(--pilar) / 0.3);
+  background-color: hsl(var(--pilar) / 0.1);
+}
+
+/* Pilar cheio */
+.pilar:hover .pilar-icone,
+.pilar[data-ativo="true"] .pilar-icone {
+  transform: translate3d(0, -4px, 0);
+  border-color: hsl(var(--pilar-claro) / 0.6);
+  box-shadow: 0 14px 32px -12px hsl(var(--pilar) / 0.8), 0 0 0 6px hsl(var(--pilar) / 0.08);
+}
+
+.pilar:hover .pilar-tubo,
+.pilar[data-ativo="true"] .pilar-tubo {
+  border-color: hsl(var(--pilar-claro) / 0.5);
+  box-shadow: 0 0 36px -8px hsl(var(--pilar) / 0.6), 0 24px 48px -22px hsl(var(--pilar) / 0.75);
+}
+
+.pilar:hover .pilar-chao,
+.pilar[data-ativo="true"] .pilar-chao {
+  opacity: 0.85;
+}
+
+.pilar:hover .pilar-titulo,
+.pilar[data-ativo="true"] .pilar-titulo {
+  color: hsl(var(--pilar-claro));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilar,
+  .pilar-nivel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pilar-liquido,
+  .pilar:hover .pilar-liquido,
+  .pilar[data-ativo="true"] .pilar-liquido {
+    transform: translate3d(0, 40%, 0);
+    transition: none;
+  }
+
+  .pilar-onda,
+  .pilar-bolha {
+    animation: none;
+  }
+
+  .pilar-bolhas,
+  .pilar:hover .pilar-bolhas,
+  .pilar[data-ativo="true"] .pilar-bolhas {
+    opacity: 0;
+  }
+
+  .pilar-icone,
+  .pilar-tubo,
+  .pilar-chao,
+  .pilar-titulo {
+    transition: none;
+  }
+
+  .pilar:hover .pilar-icone,
+  .pilar[data-ativo="true"] .pilar-icone {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Item "Site + Google" do topo (src/components/Header.tsx): o produto principal
+   vira uma pílula com borda em degradê, ícone e um brilho que passa no hover.
+   Fica acesa nas páginas do produto (data-ativo="true").
+   --------------------------------------------------------------------------- */
+
+.nav-produto {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.875rem 0.3125rem 0.3125rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: hsl(var(--foreground) / 0.9);
+  background:
+    linear-gradient(hsl(var(--primary) / 0.08), hsl(var(--primary) / 0.08)) padding-box,
+    linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+    linear-gradient(120deg, hsl(var(--primary) / 0.8), hsl(var(--accent) / 0.55) 50%, hsl(var(--primary) / 0.8)) border-box;
+  transition: box-shadow 0.4s ease, color 0.3s ease;
+}
+
+/* brilho que atravessa a pílula (mesmo gesto do selo da Black Friday) */
+.nav-produto::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.22), transparent);
+  transform: translateX(0) skewX(-20deg);
+  pointer-events: none;
+}
+
+.nav-produto:hover::after,
+.nav-produto:focus-visible::after {
+  transform: translateX(420%) skewX(-20deg);
+  transition: transform 0.9s ease;
+}
+
+.nav-produto:hover,
+.nav-produto:focus-visible {
+  outline: none;
+  color: hsl(var(--foreground));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12), 0 8px 24px -8px hsl(var(--primary) / 0.7);
+}
+
+.nav-produto[data-ativo="true"] {
+  color: hsl(var(--foreground));
+  background:
+    linear-gradient(hsl(var(--primary) / 0.2), hsl(var(--primary) / 0.2)) padding-box,
+    linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+    linear-gradient(120deg, hsl(var(--primary)), hsl(var(--accent) / 0.8) 50%, hsl(var(--primary))) border-box;
+  box-shadow: 0 0 22px -8px hsl(var(--primary) / 0.8);
+}
+
+.nav-produto-icone {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  color: #fff;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  box-shadow: 0 0 12px -2px hsl(var(--primary) / 0.8);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-produto:hover .nav-produto-icone {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+/* "Entrar" do topo (src/components/MenuConta.tsx): link leve com o ícone num círculo fino.
+   Hover discreto: a borda clareia um pouco e a seta desliza para dentro da porta, sem brilho. */
+.nav-entrar-icone {
+  color: hsl(var(--foreground) / 0.8);
+  border: 1px solid hsl(0 0% 100% / 0.12);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-entrar:hover .nav-entrar-icone,
+.nav-entrar:focus-visible .nav-entrar-icone {
+  color: hsl(var(--foreground));
+  border-color: hsl(0 0% 100% / 0.28);
+  background-color: hsl(0 0% 100% / 0.04);
+}
+
+.nav-entrar-seta {
+  transform: translateX(-1.5px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-entrar:hover .nav-entrar-seta,
+.nav-entrar:focus-visible .nav-entrar-seta {
+  transform: translateX(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-entrar-seta {
+    transition: none;
+  }
+}
+
+/* Botão com água (src/components/BotaoAgua.tsx): usado no topo do site, no menu do celular e no
+   plano "Site + Perfil do Google". Pílula roxa com uma linha de luz no topo. No hover, água roxa
+   clara sobe de baixo até perto da borda, com a onda andando na superfície (como os pilares da
+   página Sobre); ao sair, a água desce. */
+.nav-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.5rem;
+  padding: 0 0.3125rem 0 1.125rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, hsl(262 72% 47%), hsl(262 78% 37%));
+  box-shadow: 0 1px 2px hsl(0 0% 0% / 0.45);
+  transition: transform 0.2s ease;
+}
+
+/* linha de luz e contorno fino por cima da água */
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.22),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.08);
+  pointer-events: none;
+}
+
+.nav-cta:active {
+  transform: scale(0.98);
+}
+
+.nav-cta:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.45);
+}
+
+.nav-cta-agua {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* nível da água: escondida abaixo da borda em repouso; no hover sobe até 80% (a onda fica à vista).
+   Subida com um leve passar do ponto e assentar (inércia da água); descida acelerando, como gravidade. */
+.nav-cta-nivel {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc(100% + 14px), 0);
+  transition: transform 0.85s cubic-bezier(0.55, 0, 0.8, 0.25);
+  will-change: transform;
+}
+
+.nav-cta:hover .nav-cta-nivel,
+.nav-cta:focus-visible .nav-cta-nivel {
+  transform: translate3d(0, 20%, 0);
+  transition: transform 1.25s cubic-bezier(0.25, 1.15, 0.4, 1);
+}
+
+/* superfície: as duas ondas juntas; agita quando a água chega e vai acalmando */
+.nav-cta-superficie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 10px;
+  margin-bottom: -1px;
+  transform-origin: 50% 100%;
+}
+
+.nav-cta:hover .nav-cta-superficie,
+.nav-cta:focus-visible .nav-cta-superficie {
+  animation: nav-cta-calma 2s ease-out both;
+}
+
+@keyframes nav-cta-calma {
+  0% { transform: scaleY(1); }
+  32% { transform: scaleY(1.75); }
+  60% { transform: scaleY(1.2); }
+  100% { transform: scaleY(1); }
+}
+
+.nav-cta-corpo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, hsl(266 100% 68%), hsl(262 100% 58%) 75%);
+}
+
+/* as ondas andam sempre (inclusive enquanto a água desce); em repouso ficam escondidas abaixo da borda */
+.nav-cta-onda {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 8px;
+  fill: hsl(266 100% 68%);
+  animation: nav-cta-onda 2.4s linear infinite;
+}
+
+.nav-cta-onda-tras {
+  height: 10px;
+  fill: hsl(268 100% 80%);
+  opacity: 0.45;
+  animation-duration: 3.6s;
+  animation-direction: reverse;
+  animation-delay: -1.2s;
+}
+
+@keyframes nav-cta-onda {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.nav-cta-rotulo {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 1px hsl(262 80% 20% / 0.35);
+}
+
+.nav-cta-seta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: hsl(0 0% 100% / 0.16);
+  transition: background-color 0.3s ease;
+}
+
+.nav-cta:hover .nav-cta-seta {
+  background: hsl(0 0% 100% / 0.22);
+}
+
+.nav-cta-seta svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-cta:hover .nav-cta-seta svg,
+.nav-cta:focus-visible .nav-cta-seta svg {
+  transform: translateX(2px);
+}
+
+/* versão do menu do celular: largura toda, texto no centro e a seta presa à direita */
+.nav-cta-largo {
+  width: 100%;
+  height: 3rem;
+  justify-content: center;
+  padding: 0 3rem;
+  font-size: 1rem;
+}
+
+.nav-cta-largo .nav-cta-seta {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.5rem;
+  margin: auto 0;
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+/* versão do plano "Site + Perfil do Google" (QuantoCusta): mesma altura do botão do WhatsApp ao lado,
+   roxo um pouco mais vivo em repouso para chamar atenção e uma sombra curta embaixo (sem brilho) */
+.nav-cta-plano {
+  height: 2.75rem;
+  font-size: 0.9375rem;
+  background: linear-gradient(180deg, hsl(262 84% 55%), hsl(262 86% 44%));
+  box-shadow: 0 10px 22px -14px hsl(262 90% 45% / 0.9), 0 1px 2px hsl(0 0% 0% / 0.45);
+}
+
+.nav-cta-plano .nav-cta-seta {
+  right: 0.375rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* versão "destaque" (chamadas no meio da página): 48px, texto um pouco maior e o mesmo roxo vivo
+   do plano; no celular ocupa a largura toda, com o texto no centro e a seta presa à direita */
+.nav-cta-destaque {
+  height: 3rem;
+  gap: 1rem;
+  padding: 0 0.375rem 0 1.5rem;
+  font-size: 0.9375rem;
+  background: linear-gradient(180deg, hsl(262 84% 55%), hsl(262 86% 44%));
+  box-shadow: 0 10px 22px -14px hsl(262 90% 45% / 0.9), 0 1px 2px hsl(0 0% 0% / 0.45);
+}
+
+.nav-cta-destaque .nav-cta-seta {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+@media (max-width: 639px) {
+  .nav-cta-destaque {
+    width: 100%;
+    justify-content: center;
+    padding: 0 3.25rem;
+  }
+
+  .nav-cta-destaque .nav-cta-seta {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.375rem;
+    margin: auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta,
+  .nav-cta-nivel,
+  .nav-cta:hover .nav-cta-nivel,
+  .nav-cta:focus-visible .nav-cta-nivel,
+  .nav-cta-seta,
+  .nav-cta-seta svg {
+    transition: none;
+  }
+
+  .nav-cta-onda,
+  .nav-cta:hover .nav-cta-superficie,
+  .nav-cta:focus-visible .nav-cta-superficie {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Vitrine do topo da página do produto (src/components/oferta/VitrineHero.tsx).
+   A posição de cada peça na órbita é calculada no componente (transform inline);
+   aqui ficam o estado antes do primeiro quadro, a flutuação, o brilho da peça da
+   frente, o véu das peças de trás, a órbita e os botões com a barrinha de tempo.
+   --------------------------------------------------------------------------- */
+
+/* as peças que passam pelas laterais somem num degradê em vez de serem cortadas */
+.vitrine-palco {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.vitrine-peca {
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.vitrine-peca[data-frente="true"] {
+  cursor: default;
+}
+
+.vitrine-flutua {
+  position: relative;
+  animation: vitrine-flutua 6s ease-in-out infinite;
+  animation-delay: var(--atraso, 0s);
+}
+
+@keyframes vitrine-flutua {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.vitrine-brilho {
+  position: absolute;
+  inset: -18px;
+  border-radius: 2rem;
+  background: radial-gradient(closest-side, hsl(var(--primary) / 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vitrine-veu {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--background));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vitrine-orbita {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.vitrine-orbita ellipse {
+  animation: vitrine-orbita 14s linear infinite;
+}
+
+@keyframes vitrine-orbita {
+  to { stroke-dashoffset: -240; }
+}
+
+.vitrine-progresso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  animation-name: vitrine-progresso;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes vitrine-progresso {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* pausa com o mouse em cima, com foco nos botões ou com a vitrine fora da tela */
+.vitrine:hover .vitrine-progresso,
+.vitrine:focus-within .vitrine-progresso,
+.vitrine[data-em-tela="false"] .vitrine-progresso,
+.vitrine[data-em-tela="false"] .vitrine-flutua,
+.vitrine[data-em-tela="false"] .vitrine-orbita ellipse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-produto::after {
+    display: none;
+  }
+
+  .nav-produto-icone,
+  .nav-produto:hover .nav-produto-icone {
+    transition: none;
+    transform: none;
+  }
+
+  .vitrine-flutua,
+  .vitrine-orbita ellipse {
+    animation: none;
+  }
+
+  .vitrine-progresso {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Planos da seção "Quanto custa" (src/components/oferta/QuantoCusta.tsx).
+   Borda em degradê feita com duas camadas de fundo (padding-box + border-box):
+   roxa no plano principal, âmbar durante a Black Friday (data-promo="true").
+   --------------------------------------------------------------------------- */
+
+.plano {
+  border: 1px solid transparent;
+}
+
+.plano-principal {
+  background:
+    radial-gradient(130% 55% at 0% 0%, hsl(var(--primary) / 0.14), transparent 60%) padding-box,
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    linear-gradient(145deg, hsl(var(--primary) / 0.95), hsl(var(--primary) / 0.15) 45%, hsl(var(--accent) / 0.6)) border-box;
+  box-shadow: 0 40px 90px -50px hsl(var(--primary) / 0.8);
+}
+
+.plano-principal[data-promo="true"] {
+  background:
+    radial-gradient(130% 55% at 0% 0%, rgb(251 191 36 / 0.1), transparent 60%) padding-box,
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    linear-gradient(145deg, rgb(252 211 77 / 0.95), rgb(251 191 36 / 0.15) 45%, rgb(249 115 22 / 0.7)) border-box;
+  box-shadow: 0 40px 90px -50px rgb(251 191 36 / 0.6);
+}
+
+.plano-secundario {
+  background:
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    linear-gradient(145deg, hsl(var(--border)), hsl(var(--border) / 0.5)) border-box;
+}
+
+.plano-secundario:hover,
+.plano-secundario:focus-within {
+  background:
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    linear-gradient(145deg, hsl(var(--primary) / 0.5), hsl(var(--border) / 0.5)) border-box;
+}
+
+/* Botão de WhatsApp do plano de manutenção: verde da marca (#25D366) no contorno e no fundo
+   bem leve, logo oficial num círculo verde. Sem brilho; no hover o verde fica um pouco mais forte. */
+.botao-whatsapp {
+  color: #f0fdf4;
+  border: 1px solid rgb(37 211 102 / 0.45);
+  background-color: rgb(37 211 102 / 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.botao-whatsapp:hover {
+  border-color: rgb(37 211 102 / 0.8);
+  background-color: rgb(37 211 102 / 0.15);
+}
+
+.botao-whatsapp:active {
+  transform: scale(0.99);
+}
+
+.botao-whatsapp:focus-visible {
+  border-color: rgb(37 211 102 / 0.9);
+  box-shadow: 0 0 0 3px rgb(37 211 102 / 0.3);
+}
+
+.botao-whatsapp-logo {
+  color: #fff;
+  background-color: #25d366;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botao-whatsapp:hover .botao-whatsapp-logo {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-whatsapp,
+  .botao-whatsapp-logo {
+    transition: none;
+  }
+
+  .botao-whatsapp:hover .botao-whatsapp-logo {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tela de entrar (src/pages/Entrar.tsx): coluna única e enxuta.
+   --------------------------------------------------------------------------- */
+
+.entrar-fundo {
+  background:
+    radial-gradient(42rem 24rem at 50% -8rem, hsl(var(--primary) / 0.14), transparent 70%),
+    hsl(var(--background));
+}
+
+/* logo animado: os sinais < > se abrem, o ícone brilha e uma luz passa pelo nome (ciclo de 4s) */
+.entrar-logo-esq,
+.entrar-logo-dir {
+  animation: entrar-logo-esq 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.entrar-logo-dir {
+  animation-name: entrar-logo-dir;
+}
+
+@keyframes entrar-logo-esq {
+  0%, 45%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+}
+
+@keyframes entrar-logo-dir {
+  0%, 45%, 100% { transform: translateX(0); }
+  20% { transform: translateX(2px); }
+}
+
+.entrar-logo-icone {
+  animation: entrar-logo-brilho 4s ease-in-out infinite;
+}
+
+@keyframes entrar-logo-brilho {
+  0%, 45%, 100% { filter: drop-shadow(0 0 0 hsl(var(--primary) / 0)); }
+  20% { filter: drop-shadow(0 0 7px hsl(var(--primary) / 0.75)); }
+}
+
+/* mesmo degradê do logo do topo do site (.hero-text), com uma faixa de luz por cima */
+.entrar-logo-texto {
+  background-image:
+    linear-gradient(100deg, transparent 42%, hsl(265 100% 82% / 0.95) 50%, transparent 58%),
+    linear-gradient(135deg, #f8fafc 0%, #e2e8f0 20%, #cbd5e1 40%, #94a3b8 60%, #64748b 80%, #475569 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: entrar-logo-texto 4s ease-in-out infinite;
+}
+
+@keyframes entrar-logo-texto {
+  0%, 8% { background-position: 100% 0, 0 0; }
+  45%, 100% { background-position: 0% 0, 0 0; }
+}
+
+.entrar-passo {
+  animation: entrar-passo 0.35s ease-out both;
+}
+
+@keyframes entrar-passo {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* campo de e-mail */
+.entrar-campo {
+  border: 1px solid hsl(var(--border));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entrar-campo:hover {
+  border-color: hsl(var(--muted-foreground) / 0.4);
+}
+
+.entrar-campo:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+}
+
+.entrar-campo[aria-invalid="true"] {
+  border-color: rgb(248 113 113 / 0.7);
+}
+
+/* preenchimento automático do navegador: sem o fundo claro no tema escuro */
+.entrar-campo:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--foreground));
+  caret-color: hsl(var(--foreground));
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.entrar-campo:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset, 0 0 0 3px hsl(var(--primary) / 0.15);
+}
+
+/* seta de enviar dentro do campo: apagada até o e-mail ficar válido, aí acende em roxo */
+.entrar-enviar {
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted) / 0.7);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.entrar-enviar:hover {
+  color: hsl(var(--foreground));
+}
+
+.entrar-enviar[data-pronto="true"] {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+  box-shadow: 0 6px 16px -6px hsl(var(--primary) / 0.9);
+}
+
+.entrar-enviar svg {
+  transition: transform 0.25s ease;
+}
+
+.entrar-enviar[data-pronto="true"]:hover svg {
+  transform: translateX(2px);
+}
+
+.entrar-enviar:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.entrar-enviar:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
+}
+
+/* casas do código */
+.entrar-casa {
+  border-color: hsl(var(--border));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entrar-casa[data-cheia="true"] {
+  border-color: hsl(var(--muted-foreground) / 0.45);
+}
+
+.entrar-casa[data-ativa="true"] {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+}
+
+.entrar-codigo[data-erro="true"] .entrar-casa {
+  border-color: rgb(248 113 113 / 0.7);
+}
+
+.entrar-cursor {
+  animation: entrar-cursor 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes entrar-cursor {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* código errado: as casas balançam (dois nomes para a animação recomeçar a cada erro) */
+.entrar-codigo[data-tremor="a"] {
+  animation: entrar-tremor-a 0.4s ease;
+}
+
+.entrar-codigo[data-tremor="b"] {
+  animation: entrar-tremor-b 0.4s ease;
+}
+
+@keyframes entrar-tremor-a {
+  0%, 100% { transform: none; }
+  20% { transform: translate3d(-6px, 0, 0); }
+  40% { transform: translate3d(5px, 0, 0); }
+  60% { transform: translate3d(-3px, 0, 0); }
+  80% { transform: translate3d(2px, 0, 0); }
+}
+
+@keyframes entrar-tremor-b {
+  0%, 100% { transform: none; }
+  20% { transform: translate3d(-6px, 0, 0); }
+  40% { transform: translate3d(5px, 0, 0); }
+  60% { transform: translate3d(-3px, 0, 0); }
+  80% { transform: translate3d(2px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrar-passo,
+  .entrar-cursor,
+  .entrar-codigo[data-tremor="a"],
+  .entrar-codigo[data-tremor="b"],
+  .entrar-logo-esq,
+  .entrar-logo-dir,
+  .entrar-logo-icone,
+  .entrar-logo-texto {
+    animation: none;
+  }
+
+  .entrar-enviar,
+  .entrar-enviar svg {
+    transition: none;
   }
 }

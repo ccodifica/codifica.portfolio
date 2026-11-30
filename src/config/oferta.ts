@@ -15,7 +15,7 @@ export const OFERTA = {
   nome: "Presença no Google",
   precoPix: 597,
   precoCartao: 650,
-  mensalidade: 49, // manutenção opcional
+  mensalidade: 49.9, // manutenção opcional (R$ 49,90). MANTER IGUAL a MENSALIDADE em supabase/functions/_shared/asaas.ts
   mesesManutencaoInclusos: 1, // o 1º mês já vem no preço do site
   prazoPreviaHoras: 6, // horas úteis: seg a sex, 9h às 18h
   prazoEntregaDias: 7, // corridos: "1 semana"
@@ -36,7 +36,7 @@ export const HORARIO = { inicio: 9, fim: 18, texto: "seg a sex, das 9h às 18h" 
  * Não usar "de/por" riscado: o preço normal ainda não foi praticado.
  */
 export const BLACK_FRIDAY = {
-  precoPix: 499,
+  precoPix: 499.9, // R$ 499,90. MANTER IGUAL a BLACK_FRIDAY em supabase/functions/_shared/asaas.ts
   precoCartao: 567,
   ate: "2026-11-30T23:59:59-03:00", // CONFIRMAR a data de término
 };
@@ -103,7 +103,7 @@ export const tabelaCartao = (precoCartao: number): OpcaoParcela[] => {
 /** "em até 3x sem juros ou até 12x" */
 export const PARCELAS_TEXTO = `em até ${OFERTA.parcelasSemJuros}x sem juros ou até ${CARTAO.parcelasMax}x`;
 
-/** "R$ 499 no Pix ou boleto, ou R$ 567 no cartão" */
+/** "R$ 499,90 no Pix ou boleto, ou R$ 567 no cartão" */
 export const PRECO_TEXTO = `${brl(P.pix)} no Pix ou boleto, ou ${brl(P.cartao)} no cartão`;
 
 /**
@@ -164,6 +164,14 @@ export const INCLUI_MENSALIDADE = [
   "Relatório mensal com visitas e contatos",
   "Hospedagem e renovação do domínio por nossa conta",
   "Cancele quando quiser, sem aviso e sem multa",
+];
+
+/** O que a manutenção não cobre (cláusulas 4 e 5 do contrato). */
+export const NAO_INCLUI_MANUTENCAO = [
+  "Ajustes não usados no mês não acumulam para o mês seguinte",
+  "Mudanças maiores, como páginas novas, blog ou loja virtual (orçadas à parte)",
+  "Gestão de Instagram, Facebook ou anúncios pagos",
+  "Garantia de primeira posição no Google",
 ];
 
 /** O que acontece se o cliente não quiser a manutenção. */
