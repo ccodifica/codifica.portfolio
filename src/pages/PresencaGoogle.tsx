@@ -1,22 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, Smartphone, Star } from "lucide-react";
+import { ArrowRight, MapPin, Search, Smartphone, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PaginaOferta, Secao, ListaCheck, Cartao, BotaoWhatsapp, SeloBlackFriday } from "@/components/oferta/Base";
+import BotaoAgua from "@/components/BotaoAgua";
+import { PaginaOferta, Secao, Cartao, BotaoWhatsapp, SeloBlackFriday } from "@/components/oferta/Base";
 import Equipe from "@/components/oferta/Equipe";
 import { registrar } from "@/lib/metricas";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import {
-  OFERTA,
-  INCLUI_IMPLANTACAO,
-  INCLUI_MENSALIDADE,
-  NAO_INCLUI,
-  PERGUNTAS,
-  LINHA_RISCO,
-  PRAZO_PREVIA,
-  CARTAO,
-  brl,
-  precoAtual,
-} from "@/config/oferta";
+import { PERGUNTAS, LINHA_RISCO, PRAZO_PREVIA, brl, precoAtual } from "@/config/oferta";
+import QuantoCusta from "@/components/oferta/QuantoCusta";
 
 const P = precoAtual();
 
@@ -45,7 +36,12 @@ const PresencaGoogle = () => (
           </span>
         </p>
       )}
-      <p className="text-primary font-semibold mb-4">Site + Perfil do Google para negócios locais</p>
+      <p className="mb-4 flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/10 py-1 pl-1 pr-3.5 text-sm font-semibold text-primary">
+        <span className="nav-produto-icone" aria-hidden>
+          <MapPin className="w-3.5 h-3.5" />
+        </span>
+        Site + Perfil do Google para negócios locais
+      </p>
       <h1 className="hero-text text-4xl sm:text-5xl md:text-6xl leading-tight mb-6 max-w-3xl">
         Quando procuram seu serviço no Google, encontram você?
       </h1>
@@ -84,54 +80,8 @@ const PresencaGoogle = () => (
       </div>
     </Secao>
 
-    {/* Preço */}
-    <Secao titulo="Quanto custa" subtitulo="Preço fechado, sem surpresa. Você só paga depois de aprovar a prévia.">
-      <div className="grid md:grid-cols-2 gap-6">
-        <Cartao className={`flex flex-col ${P.promo ? "border-amber-400/60 shadow-[0_0_40px_rgba(251,191,36,0.12)]" : ""}`}>
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <p className="text-sm uppercase tracking-wide text-muted-foreground">Site + Perfil do Google</p>
-            {P.promo && <SeloBlackFriday />}
-          </div>
-          <p className="text-4xl font-bold text-foreground">
-            {brl(P.pix)} <span className="text-lg font-medium text-muted-foreground">no Pix ou boleto</span>
-          </p>
-          <p className="text-muted-foreground mb-2">ou a partir de {brl(P.cartao)} no cartão, em até {CARTAO.parcelasMax}x</p>
-          {P.promo && <p className="text-sm text-amber-300 mb-6">Preço de Black Friday até {P.ate}.</p>}
-          {!P.promo && <div className="mb-6" />}
-          <ListaCheck itens={INCLUI_IMPLANTACAO} />
-          <div className="mt-auto pt-8">
-            <Button asChild size="lg" className="w-full rounded-xl font-semibold">
-              <Link to="/comecar" onClick={() => registrar("clique_comecar", "quanto_custa")}>
-                Quero minha prévia grátis
-                <ArrowRight className="w-5 h-5 ml-2" aria-hidden />
-              </Link>
-            </Button>
-            <p className="text-sm text-muted-foreground text-center mt-2">Você só paga se aprovar a prévia.</p>
-          </div>
-        </Cartao>
-        <Cartao>
-          <p className="text-sm uppercase tracking-wide text-muted-foreground mb-1">Manutenção mensal</p>
-          <p className="text-4xl font-bold text-foreground">
-            {brl(OFERTA.mensalidade)}
-            <span className="text-lg font-medium text-muted-foreground">/mês</span>
-          </p>
-          <p className="text-muted-foreground mb-6">O 1º mês já vem incluso no preço do site. A mensalidade começa no 2º mês.</p>
-          <ListaCheck itens={INCLUI_MENSALIDADE} />
-        </Cartao>
-      </div>
-    </Secao>
-
-    {/* Não inclui: transparente, mas sem quebrar o caminho preço → prova */}
-    <Secao className="py-0 md:py-0">
-      <Accordion type="single" collapsible>
-        <AccordionItem value="fora" className="border rounded-2xl px-6 bg-card/70">
-          <AccordionTrigger className="text-base md:text-lg">Ver o que fica de fora do pacote</AccordionTrigger>
-          <AccordionContent>
-            <ListaCheck itens={NAO_INCLUI} negativo />
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </Secao>
+    {/* Preço (o que fica de fora está dentro de cada plano, fechado) */}
+    <QuantoCusta />
 
     <ProjetosFeitos />
 
@@ -160,14 +110,14 @@ const PresencaGoogle = () => (
           Leva 2 minutos. Em até {PRAZO_PREVIA} você recebe a prévia no WhatsApp, sem
           compromisso.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button asChild size="lg" className="rounded-xl font-semibold">
-            <Link to="/comecar" onClick={() => registrar("clique_comecar")}>
-              Quero minha prévia
-              <ArrowRight className="w-5 h-5 ml-2" aria-hidden />
-            </Link>
-          </Button>
-          <BotaoWhatsapp mensagem="Oi! Vi a página de site + Perfil do Google da Codifica e queria tirar uma dúvida." />
+        {/* Os mesmos dois botões dos planos: o com água (principal) e o do WhatsApp com o logo */}
+        <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <BotaoAgua variante="destaque" to="/comecar" rotulo="Quero minha prévia" onClick={() => registrar("clique_comecar")} />
+          <BotaoWhatsapp
+            variante="marca"
+            mensagem="Oi! Vi a página de site + Perfil do Google da Codifica e queria tirar uma dúvida."
+            className="h-12 px-6 text-[15px]"
+          />
         </div>
         <p className="text-sm text-muted-foreground mt-4">{LINHA_RISCO}</p>
       </Cartao>

@@ -1,10 +1,40 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Code } from "lucide-react";
+import { Menu, X, Code, MapPin } from "lucide-react";
+import BotaoAgua from "@/components/BotaoAgua";
 import { MenuContaDesktop, MenuContaMobile } from "@/components/MenuConta";
 import { registrar } from "@/lib/metricas";
 import { ROTAS } from "@/config/rotas";
+
+/** "Site + Google": o produto principal aparece como pílula, acesa em todas as páginas do produto. */
+const ItemProduto = ({
+  to,
+  rotulo,
+  ativo,
+  atual,
+  onClick,
+  className = "",
+}: {
+  to: string;
+  rotulo: string;
+  ativo: boolean;
+  atual: boolean;
+  onClick: (e: React.MouseEvent) => void;
+  className?: string;
+}) => (
+  <Link
+    to={to}
+    onClick={onClick}
+    data-ativo={ativo ? "true" : "false"}
+    aria-current={atual ? "page" : undefined}
+    className={`nav-produto ${className}`}
+  >
+    <span className="nav-produto-icone" aria-hidden>
+      <MapPin className="w-3.5 h-3.5" />
+    </span>
+    {rotulo}
+  </Link>
+);
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,8 +42,8 @@ const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Force header background on Sobre page
-  const shouldShowBackground = isScrolled || location.pathname === '/sobre';
+  // Fundo no topo: ao rolar, na página Sobre e com o menu do celular aberto (sem ele os itens ficavam por cima do texto)
+  const shouldShowBackground = isScrolled || location.pathname === '/sobre' || isMenuOpen;
 
   // Botão principal: "Quero meu site" leva ao produto. Quem já está nas páginas
   // do produto vai direto ao formulário; no próprio formulário o botão some.
@@ -60,10 +90,18 @@ const Header = () => {
 
   const navItems = [
     { name: "Início", path: "/" },
-    { name: "Site + Google", path: "/presenca-no-google" },
+    { name: "Site + Google", path: ROTAS.produto, produto: true },
     { name: "Projetos", path: "/portfolio" },
     { name: "Sobre", path: "/sobre" },
   ];
+
+  const aoClicarItem = (e: React.MouseEvent, path: string) => {
+    if (location.pathname === path) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
 
   return (
     <header
@@ -87,43 +125,42 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                onClick={(e) => {
-                  if (location.pathname === item.path) {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                  setIsMenuOpen(false);
-                }}
-                className={`link-underline font-medium transition-colors duration-300 ${
-                  location.pathname === item.path
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.produto ? (
+                <ItemProduto
+                  key={item.name}
+                  to={item.path}
+                  rotulo={item.name}
+                  ativo={naPaginaDoProduto}
+                  atual={location.pathname === item.path}
+                  onClick={(e) => aoClicarItem(e, item.path)}
+                />
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  onClick={(e) => aoClicarItem(e, item.path)}
+                  className={`link-underline font-medium transition-colors duration-300 ${
+                    location.pathname === item.path
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
             <button
               onClick={handleContactClick}
               className="link-underline font-medium transition-colors duration-300 text-muted-foreground hover:text-foreground"
             >
               Contato
             </button>
-            <MenuContaDesktop />
+            {/* Botão principal primeiro; "Entrar" (ou a conta de quem já entrou) fica no fim */}
             {!noFormulario && (
-              <Button
-                asChild
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 py-2 rounded-lg transition-all duration-300"
-              >
-                <Link to={cta.to} onClick={() => registrar("clique_comecar", cta.origem)}>
-                  {cta.rotulo}
-                </Link>
-              </Button>
+              <BotaoAgua to={cta.to} rotulo={cta.rotulo} onClick={() => registrar("clique_comecar", cta.origem)} />
             )}
+            <MenuContaDesktop />
           </div>
 
           {/* Mobile Menu Button */}
@@ -143,43 +180,44 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 border-t border-border/50">
             <div className="flex flex-col space-y-4 pt-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  onClick={(e) => {
-                    if (location.pathname === item.path) {
-                      e.preventDefault();
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
+              {navItems.map((item) =>
+                item.produto ? (
+                  <ItemProduto
+                    key={item.name}
+                    to={item.path}
+                    rotulo={item.name}
+                    ativo={naPaginaDoProduto}
+                    atual={location.pathname === item.path}
+                    onClick={(e) => aoClicarItem(e, item.path)}
+                    className="self-start"
+                  />
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={(e) => aoClicarItem(e, item.path)}
+                    className={`font-medium transition-colors duration-300 ${
+                      location.pathname === item.path
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              )}
+              {!noFormulario && (
+                <BotaoAgua
+                  variante="menu"
+                  to={cta.to}
+                  rotulo={cta.rotulo}
+                  onClick={() => {
+                    registrar("clique_comecar", `${cta.origem}_celular`);
                     setIsMenuOpen(false);
                   }}
-                  className={`font-medium transition-colors duration-300 ${
-                    location.pathname === item.path
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <MenuContaMobile aoNavegar={() => setIsMenuOpen(false)} />
-              {!noFormulario && (
-                <Button
-                  asChild
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 py-2 rounded-lg transition-all duration-300 w-full"
-                >
-                  <Link
-                    to={cta.to}
-                    onClick={() => {
-                      registrar("clique_comecar", `${cta.origem}_celular`);
-                      setIsMenuOpen(false);
-                    }}
-                  >
-                    {cta.rotulo}
-                  </Link>
-                </Button>
+                />
               )}
+              <MenuContaMobile aoNavegar={() => setIsMenuOpen(false)} />
               <button
                 onClick={handleContactClick}
                 className="text-sm text-muted-foreground hover:text-foreground py-1"

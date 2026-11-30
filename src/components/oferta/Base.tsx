@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from "react";
 import { Check, X, MessageCircle } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -70,6 +71,11 @@ export const SeloBlackFriday = ({ className = "" }: { className?: string }) => (
   </span>
 );
 
+/**
+ * Botão de WhatsApp. "marca": pílula no estilo do WhatsApp, com o logo oficial num círculo verde
+ * e o verde da marca no contorno (estilos em index.css, "botao-whatsapp"). As outras variantes
+ * seguem o botão padrão do site.
+ */
 export const BotaoWhatsapp = ({
   mensagem,
   children = "Falar no WhatsApp",
@@ -78,18 +84,36 @@ export const BotaoWhatsapp = ({
 }: {
   mensagem: string;
   children?: ReactNode;
-  variante?: "outline" | "default";
+  variante?: "outline" | "default" | "marca";
   className?: string;
-}) => (
-  <Button asChild variant={variante} className={`rounded-xl ${className}`}>
-    <a
-      href={linkWhatsapp(mensagem)}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => registrar("clique_whatsapp")}
-    >
-      <MessageCircle className="w-4 h-4 mr-2" aria-hidden />
-      {children}
-    </a>
-  </Button>
-);
+}) => {
+  const link = {
+    href: linkWhatsapp(mensagem),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    onClick: () => registrar("clique_whatsapp"),
+  };
+
+  if (variante === "marca") {
+    return (
+      <a
+        {...link}
+        className={`botao-whatsapp inline-flex items-center justify-center gap-2.5 rounded-full font-semibold focus-visible:outline-none ${className}`}
+      >
+        <span className="botao-whatsapp-logo grid h-6 w-6 shrink-0 place-items-center rounded-full" aria-hidden>
+          <SiWhatsapp className="h-3.5 w-3.5" />
+        </span>
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Button asChild variant={variante} className={`rounded-xl ${className}`}>
+      <a {...link}>
+        <MessageCircle className="w-4 h-4 mr-2" aria-hidden />
+        {children}
+      </a>
+    </Button>
+  );
+};

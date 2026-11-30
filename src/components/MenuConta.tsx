@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronDown, LayoutDashboard, LogOut, User as UserIcon, UserCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown, LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +32,41 @@ export const Avatar = ({ nome, url, tamanho = 32 }: { nome: string; url?: string
     </span>
   );
 
-/** Links do usuário logado (ou o botão "Área do cliente" para quem não entrou). */
+/** Seta entrando por uma porta; no hover a seta desliza para dentro (estilos em index.css, "nav-entrar"). */
+const IconeEntrar = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.75}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+    className="h-4 w-4 overflow-visible"
+  >
+    <path d="M14 3h4.5A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5H14" />
+    <g className="nav-entrar-seta">
+      <path d="m9.5 16.5 4.5-4.5-4.5-4.5" />
+      <path d="M14 12H3.5" />
+    </g>
+  </svg>
+);
+
+/** "Entrar" para quem não está logado: link leve com o ícone num círculo fino (não é um botão com caixa). */
+const LinkEntrar = ({ onClick, className = "" }: { onClick?: () => void; className?: string }) => (
+  <Link
+    to={ROTAS.entrar}
+    onClick={onClick}
+    className={`nav-entrar group inline-flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1.5 font-semibold text-foreground/90 transition-colors duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${className}`}
+  >
+    <span className="nav-entrar-icone grid h-8 w-8 shrink-0 place-items-center rounded-full">
+      <IconeEntrar />
+    </span>
+    Entrar
+  </Link>
+);
+
+/** Links do usuário logado (ou o "Entrar" para quem não entrou). */
 const linksDoUsuario = (admin: boolean) =>
   admin
     ? [
@@ -47,19 +80,7 @@ export const MenuContaDesktop = () => {
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
-  if (!user) {
-    return (
-      <Link to={ROTAS.entrar}>
-        <Button
-          variant="outline"
-          className="font-semibold px-5 py-2 rounded-lg border-primary/40 text-foreground hover:bg-primary/10 hover:text-primary transition-all duration-300"
-        >
-          <UserCircle2 className="w-4 h-4 mr-2" />
-          Área do cliente
-        </Button>
-      </Link>
-    );
-  }
+  if (!user) return <LinkEntrar className="text-[15px]" />;
 
   const primeiroNome = user.nome.split(" ")[0];
 
@@ -111,19 +132,7 @@ export const MenuContaMobile = ({ aoNavegar }: { aoNavegar: () => void }) => {
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
-  if (!user) {
-    return (
-      <Link to={ROTAS.entrar} onClick={aoNavegar}>
-        <Button
-          variant="outline"
-          className="font-semibold px-5 py-2 rounded-lg border-primary/40 text-foreground hover:bg-primary/10 hover:text-primary transition-all duration-300 w-full mt-2"
-        >
-          <UserCircle2 className="w-4 h-4 mr-2" />
-          Área do cliente
-        </Button>
-      </Link>
-    );
-  }
+  if (!user) return <LinkEntrar onClick={aoNavegar} className="self-center text-base" />;
 
   return (
     <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 mt-2">

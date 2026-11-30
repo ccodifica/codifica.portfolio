@@ -5,9 +5,10 @@ import { BLACK_FRIDAY, CARTAO, CONTRATADA, OFERTA, RODADAS, brl } from "./oferta
  * Versão final publicada em 07/11/2026 (revisão de advogado ainda recomendada).
  * Toda alteração de texto deve subir a versão: o aceite grava a versão aceita.
  */
-export const CONTRATO_VERSAO = "1.4";
+// 1.5 (30/11/2026): preços com centavos, R$ 499,90 na Black Friday e mensalidade de R$ 49,90.
+export const CONTRATO_VERSAO = "1.5";
 export const CONTRATO_RASCUNHO = false;
-export const CONTRATO_DATA = "08/11/2026";
+export const CONTRATO_DATA = "30/11/2026";
 
 export interface Clausula {
   titulo: string;
