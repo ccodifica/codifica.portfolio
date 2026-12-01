@@ -416,3 +416,22 @@ verify_jwt = false
 [functions.asaas-pagamento]
 verify_jwt = false
 
+# As de baixo também rodam sem login do Supabase. Sem estas linhas, um
+# "supabase functions deploy" liga a verificação de JWT e quem chama leva 401.
+
+# pg_cron de hora em hora, só com a chave x-cron-chave do Vault (sem JWT)
+[functions.rotinas]
+verify_jwt = false
+
+# pg_cron no modo automático, com a mesma chave do Vault (sem JWT)
+[functions.monitor]
+verify_jwt = false
+
+# Chamada pelos sites monitorados, sem login
+[functions.coletar]
+verify_jwt = false
+
+# O Google volta aqui depois da autorização, sem login
+[functions.google-conectar]
+verify_jwt = false
+
