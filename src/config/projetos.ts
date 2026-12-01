@@ -214,3 +214,8 @@ export const PROJETOS: Projeto[] = [
 
 export const PROJETOS_WEB = PROJETOS.filter((p) => p.categoria !== "App");
 export const PROJETOS_APP = PROJETOS.filter((p) => p.categoria === "App");
+
+/** Seção "Projetos que já fizemos" da página do produto: só estes, nesta ordem (os 2 primeiros ficam em destaque). */
+export const PROJETOS_OFERTA = ["mantovanihub", "servitec", "consultec", "jardins", "arcanjo"]
+  .map((id) => PROJETOS.find((p) => p.id === id))
+  .filter((p): p is Projeto => Boolean(p));

@@ -203,7 +203,7 @@ const DialogoLancamento = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label htmlFor="l-valor">Valor recebido (R$)</Label>
-              <Input id="l-valor" inputMode="decimal" value={r.valor} onChange={(e) => set("valor", e.target.value)} placeholder="597" />
+              <Input id="l-valor" inputMode="decimal" value={r.valor} onChange={(e) => set("valor", e.target.value)} placeholder="597,90" />
             </div>
             <div className="space-y-1">
               <Label htmlFor="l-data">Recebido em</Label>

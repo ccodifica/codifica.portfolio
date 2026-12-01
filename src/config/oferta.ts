@@ -7,13 +7,15 @@
  */
 
 export const WHATSAPP_CODIFICA = "5521968947527"; // chip da Codifica
+/** O mesmo número para mostrar na tela: "(21) 96894-7527". */
+export const WHATSAPP_TEXTO = `(${WHATSAPP_CODIFICA.slice(2, 4)}) ${WHATSAPP_CODIFICA.slice(4, 9)}-${WHATSAPP_CODIFICA.slice(9)}`;
 
 export const linkWhatsapp = (mensagem: string) =>
   `https://wa.me/${WHATSAPP_CODIFICA}?text=${encodeURIComponent(mensagem)}`;
 
 export const OFERTA = {
   nome: "Presença no Google",
-  precoPix: 597,
+  precoPix: 597.9, // R$ 597,90. MANTER IGUAL a OFERTA em supabase/functions/_shared/asaas.ts
   precoCartao: 650,
   mensalidade: 49.9, // manutenção opcional (R$ 49,90). MANTER IGUAL a MENSALIDADE em supabase/functions/_shared/asaas.ts
   mesesManutencaoInclusos: 1, // o 1º mês já vem no preço do site
@@ -143,7 +145,7 @@ export const prazoPrevia = (inicio: Date, horas = OFERTA.prazoPreviaHoras) => {
   }
   return d;
 };
-/** "Preço de Black Friday até 30/11. Depois, R$ 597 no Pix ou R$ 650 no cartão." */
+/** "Preço de Black Friday até 30/11. Depois, R$ 597,90 no Pix ou R$ 650 no cartão." */
 export const PRECO_DEPOIS = P.promo
   ? `Preço de Black Friday até ${P.ate}. Depois, ${brl(OFERTA.precoPix)} no Pix ou ${brl(OFERTA.precoCartao)} no cartão.`
   : "";
@@ -307,7 +309,7 @@ export const CONTRATADA = {
 
 /** Endereço público da Codifica (seção de contato e mapa). */
 export const ENDERECO = {
-  linha1: "Av. Borges de Medeiros, 699, bloco 9",
+  linha1: "Av. Borges de Medeiros, 699",
   linha2: "Leblon, Rio de Janeiro - RJ, 22430-041",
   // ponto exato informado pelo Pedro: 22°58'53.4"S 43°12'59.6"W
   mapa: "https://www.google.com/maps?q=-22.981500,-43.216556&z=17&output=embed",

@@ -6,9 +6,10 @@ import { BLACK_FRIDAY, CARTAO, CONTRATADA, OFERTA, RODADAS, brl } from "./oferta
  * Toda alteração de texto deve subir a versão: o aceite grava a versão aceita.
  */
 // 1.5 (30/11/2026): preços com centavos, R$ 499,90 na Black Friday e mensalidade de R$ 49,90.
-export const CONTRATO_VERSAO = "1.5";
+// 1.6 (01/12/2026): implantação a R$ 597,90 no Pix ou boleto.
+export const CONTRATO_VERSAO = "1.6";
 export const CONTRATO_RASCUNHO = false;
-export const CONTRATO_DATA = "30/11/2026";
+export const CONTRATO_DATA = "01/12/2026";
 
 export interface Clausula {
   titulo: string;

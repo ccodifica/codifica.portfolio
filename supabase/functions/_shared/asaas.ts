@@ -32,7 +32,7 @@ export async function asaas<T = Record<string, unknown>>(caminho: string, init: 
 // ---------------------------------------------------------------------------
 // Preço (espelho de src/config/oferta.ts: manter os dois iguais)
 // ---------------------------------------------------------------------------
-const OFERTA = { precoPix: 597, precoCartao: 650, parcelasSemJuros: 3 };
+const OFERTA = { precoPix: 597.9, precoCartao: 650, parcelasSemJuros: 3 }; // Pix: R$ 597,90
 const CARTAO = {
   parcelasMax: 12,
   taxaFixa: 0.49,
@@ -50,7 +50,7 @@ export function opcaoCartao(precoCartao: number, n: number) {
   return { parcelas: n, total: Math.round(valorParcela * n * 100) / 100 };
 }
 export const PARCELAS_MAX = CARTAO.parcelasMax;
-const BLACK_FRIDAY = { precoPix: 499, precoCartao: 567, ate: new Date("2026-11-30T23:59:59-03:00") };
+const BLACK_FRIDAY = { precoPix: 499.9, precoCartao: 567, ate: new Date("2026-11-30T23:59:59-03:00") }; // espelho de BLACK_FRIDAY em src/config/oferta.ts
 
 /** Vale o preço do dia do aceite do contrato. */
 export function precoDoPedido(contratoAceitoEm: string | null) {
@@ -92,7 +92,7 @@ export const NOTA = {
 
 export const soDigitos = (s: string | null | undefined) => (s || "").replace(/\D/g, "");
 
-export const MENSALIDADE = 49; // espelho de OFERTA.mensalidade
+export const MENSALIDADE = 49.9; // R$ 49,90, espelho de OFERTA.mensalidade
 export const PRAZO_ENTREGA_DIAS = 7;
 
 /** Data curta em pt-BR, ex.: "sáb, 14/11". */

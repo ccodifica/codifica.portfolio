@@ -5,6 +5,24 @@ import { ArrowRight } from "lucide-react";
 // para a onda andar em loop sem emenda).
 const ONDA = "M0 10 C13.3 4 26.7 4 40 10 S66.7 16 80 10 S106.7 4 120 10 S146.7 16 160 10 V20 H0 Z";
 
+/** A água por dentro do botão (nível, superfície com as duas ondas e corpo). Também usada no botão
+ * de WhatsApp do "Fale conosco", com as cores da variante "nav-cta-whatsapp". */
+export const AguaBotao = () => (
+  <span className="nav-cta-agua" aria-hidden>
+    <span className="nav-cta-nivel">
+      <span className="nav-cta-superficie">
+        <svg className="nav-cta-onda nav-cta-onda-tras" viewBox="0 0 160 20" preserveAspectRatio="none">
+          <path d={ONDA} />
+        </svg>
+        <svg className="nav-cta-onda" viewBox="0 0 160 20" preserveAspectRatio="none">
+          <path d={ONDA} />
+        </svg>
+      </span>
+      <span className="nav-cta-corpo" />
+    </span>
+  </span>
+);
+
 const VARIANTES = {
   nav: "nav-cta", // topo do site no computador
   menu: "nav-cta nav-cta-largo", // menu do celular: largura toda
@@ -30,19 +48,7 @@ const BotaoAgua = ({
   variante?: keyof typeof VARIANTES;
 }) => (
   <Link to={to} onClick={onClick} className={VARIANTES[variante]}>
-    <span className="nav-cta-agua" aria-hidden>
-      <span className="nav-cta-nivel">
-        <span className="nav-cta-superficie">
-          <svg className="nav-cta-onda nav-cta-onda-tras" viewBox="0 0 160 20" preserveAspectRatio="none">
-            <path d={ONDA} />
-          </svg>
-          <svg className="nav-cta-onda" viewBox="0 0 160 20" preserveAspectRatio="none">
-            <path d={ONDA} />
-          </svg>
-        </span>
-        <span className="nav-cta-corpo" />
-      </span>
-    </span>
+    <AguaBotao />
     <span className="nav-cta-rotulo">{rotulo}</span>
     <span className="nav-cta-seta" aria-hidden>
       <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.25} />
