@@ -4,7 +4,7 @@ import {
   BarChart3,
   Check,
   ChevronDown,
-  ChevronUp,
+  ChevronRight,
   EyeOff,
   Globe,
   Images,
@@ -14,12 +14,11 @@ import {
   Search,
   Server,
   Smartphone,
-  X,
   type LucideIcon,
 } from "lucide-react";
-import { PopoverClose } from "@radix-ui/react-popover";
 import logoAsaas from "@/assets/logo-asaas.webp";
 import BotaoAgua from "@/components/BotaoAgua";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { BotaoWhatsapp, Secao, SeloBlackFriday } from "@/components/oferta/Base";
 import { registrar } from "@/lib/metricas";
@@ -54,7 +53,7 @@ const P = precoAtual();
 const PARCELAS = tabelaCartao(P.cartao);
 const SEM_JUROS = PARCELAS[OFERTA.parcelasSemJuros - 1];
 
-/** 499.9 -> { inteiro: "499", centavos: ",90" }; 597 -> { inteiro: "597", centavos: "" } */
+/** 597.9 -> { inteiro: "597", centavos: ",90" }; 650 -> { inteiro: "650", centavos: "" } */
 const partesDoPreco = (v: number) => {
   const [inteiro, centavos] = v
     .toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })
@@ -175,53 +174,40 @@ const TabelaParcelas = () => (
 );
 
 /**
- * "O que não está incluso" no pé de cada plano: abre uma janelinha por cima (o cartão não estica).
- * Abre para cima, porque o gatilho fica no fim do cartão; se não couber, a janela vira para baixo.
+ * "O que não está incluso" no pé de cada plano: abre uma janela no meio da tela, com o fundo
+ * escurecido (fecha no X, no Esc ou clicando fora). Nada é desenhado por cima do cartão.
  */
 const ForaDoPlano = ({ plano, itens, nota }: { plano: string; itens: string[]; nota: string }) => (
-  <Popover>
-    <PopoverTrigger className="group/fora flex w-full items-center justify-between rounded-md py-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 data-[state=open]:text-foreground">
+  <Dialog>
+    <DialogTrigger className="flex w-full items-center justify-between rounded-md py-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
       <span className="inline-flex items-center gap-2">
         <EyeOff className="h-4 w-4" aria-hidden />
         O que não está incluso
       </span>
-      <ChevronUp
-        className="h-4 w-4 transition-transform duration-200 group-data-[state=open]/fora:rotate-180"
-        aria-hidden
-      />
-    </PopoverTrigger>
-    <PopoverContent
-      side="top"
-      align="start"
-      sideOffset={10}
-      collisionPadding={16}
-      className="w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl p-0 shadow-2xl"
+      <ChevronRight className="h-4 w-4" aria-hidden />
+    </DialogTrigger>
+    <DialogContent
+      // foco vai para a janela (e não para o X, que ficaria com o anel de foco aceso)
+      onOpenAutoFocus={(e) => {
+        e.preventDefault();
+        (e.currentTarget as HTMLElement).focus();
+      }}
+      className="max-h-[85vh] w-[calc(100%-2rem)] max-w-md gap-0 overflow-y-auto rounded-2xl p-6 focus:outline-none sm:rounded-2xl"
     >
-      <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
-        <div>
-          <p className="text-sm font-semibold text-foreground">O que não está incluso</p>
-          <p className="text-xs text-muted-foreground">{plano}</p>
-        </div>
-        <PopoverClose
-          aria-label="Fechar"
-          className="-mr-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </PopoverClose>
-      </div>
-      <ul className="space-y-2.5 px-4 py-4">
+      <DialogHeader className="space-y-1 pr-6 text-left">
+        <DialogTitle className="font-manrope text-lg font-bold">O que não está incluso</DialogTitle>
+        <DialogDescription>{plano}</DialogDescription>
+      </DialogHeader>
+      <ul className="mt-5 divide-y divide-border/60 border-y border-border/60">
         {itens.map((item) => (
-          <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground/85">
-            <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full border border-border bg-muted/60 text-muted-foreground">
-              <X className="h-2.5 w-2.5" aria-hidden />
-            </span>
+          <li key={item} className="py-3 text-sm leading-relaxed text-foreground/90">
             {item}
           </li>
         ))}
       </ul>
-      <p className="border-t border-border bg-background/40 px-4 py-3 text-xs leading-relaxed text-muted-foreground">{nota}</p>
-    </PopoverContent>
-  </Popover>
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{nota}</p>
+    </DialogContent>
+  </Dialog>
 );
 
 /**
@@ -310,6 +296,10 @@ const PlanoManutencao = () => (
 
     <div className="border-t border-border/70 py-5">
       <Preco valor={OFERTA.mensalidade} sufixo="por mês, a partir do 2º mês" grande={false} />
+      {/* Como a mensalidade é cobrada: mesmo estilo da linha do cartão no plano do site, ao lado */}
+      <p className="mt-2.5 text-sm text-muted-foreground">
+        Pagamento <strong className="font-semibold text-foreground">recorrente no cartão de crédito</strong>
+      </p>
     </div>
 
     <div className="pb-6">
