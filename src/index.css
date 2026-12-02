@@ -1519,99 +1519,6 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Vitrine do topo da página do produto (src/components/oferta/VitrineHero.tsx).
-   A posição de cada peça na órbita é calculada no componente (transform inline);
-   aqui ficam o estado antes do primeiro quadro, a flutuação, o brilho da peça da
-   frente, o véu das peças de trás, a órbita e os botões com a barrinha de tempo.
-   --------------------------------------------------------------------------- */
-
-/* as peças que passam pelas laterais somem num degradê em vez de serem cortadas */
-.vitrine-palco {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
-
-.vitrine-peca {
-  transform: translate(-50%, -50%) scale(0.3);
-  opacity: 0;
-  cursor: pointer;
-}
-
-.vitrine-peca[data-frente="true"] {
-  cursor: default;
-}
-
-.vitrine-flutua {
-  position: relative;
-  animation: vitrine-flutua 6s ease-in-out infinite;
-  animation-delay: var(--atraso, 0s);
-}
-
-@keyframes vitrine-flutua {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -7px, 0); }
-}
-
-.vitrine-brilho {
-  position: absolute;
-  inset: -18px;
-  border-radius: 2rem;
-  background: radial-gradient(closest-side, hsl(var(--primary) / 0.45), transparent);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.vitrine-veu {
-  position: absolute;
-  inset: 0;
-  background: hsl(var(--background));
-  opacity: 0;
-  pointer-events: none;
-}
-
-.vitrine-orbita {
-  transform-origin: 50% 50%;
-  opacity: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.vitrine-orbita ellipse {
-  animation: vitrine-orbita 14s linear infinite;
-}
-
-@keyframes vitrine-orbita {
-  to { stroke-dashoffset: -240; }
-}
-
-.vitrine-progresso {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  transform-origin: left center;
-  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
-  animation-name: vitrine-progresso;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
-@keyframes vitrine-progresso {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* pausa com o mouse em cima, com foco nos botões ou com a vitrine fora da tela */
-.vitrine:hover .vitrine-progresso,
-.vitrine:focus-within .vitrine-progresso,
-.vitrine[data-em-tela="false"] .vitrine-progresso,
-.vitrine[data-em-tela="false"] .vitrine-flutua,
-.vitrine[data-em-tela="false"] .vitrine-orbita ellipse {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nav-produto::after {
     display: none;
@@ -1622,21 +1529,59 @@
     transition: none;
     transform: none;
   }
+}
 
-  .vitrine-flutua,
-  .vitrine-orbita ellipse {
-    animation: none;
+/* ---------------------------------------------------------------------------
+   Título do topo da página do produto (src/components/oferta/TituloElastico.tsx).
+   O movimento das letras da pergunta é feito no componente; aqui ficam os tamanhos. No computador a frase e a
+   pergunta têm a mesma largura (7,9em); no celular a frase quebra em duas linhas e a pergunta ocupa a tela toda.
+   --------------------------------------------------------------------------- */
+
+.titulo-elastico {
+  font-family: "Manrope", sans-serif;
+  font-size: min(11.2vw, 7.5rem);
+  line-height: 1;
+}
+
+.titulo-elastico-frase {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: hsl(215 22% 75%);
+}
+
+.titulo-elastico-quebra {
+  display: block;
+}
+
+.titulo-elastico-pergunta {
+  display: block;
+  width: 100%;
+  margin-top: 0.27em;
+}
+
+@media (min-width: 640px) {
+  .titulo-elastico-frase {
+    padding-left: 0.07em; /* a vírgula no fim puxa a frase para a esquerda; isto a alinha com a pergunta */
+    font-size: 0.4232em;
   }
 
-  .vitrine-progresso {
-    display: none;
+  .titulo-elastico-quebra {
+    display: inline;
+  }
+
+  .titulo-elastico-pergunta {
+    width: 7.9em;
+    margin: 0.09em auto 0;
   }
 }
 
 /* ---------------------------------------------------------------------------
    Vitrine de projetos (src/components/oferta/ProjetosFeitos.tsx). Passa sozinha, sem parar:
-   - a linha ao lado do nome ativo enche de cima para baixo e, no fim, troca o projeto
-     (mesmo degradê da barrinha da vitrine do topo);
+   - a linha ao lado do nome ativo enche de cima para baixo e, no fim, troca o projeto;
    - o print novo aparece num esmaecimento longo e, enquanto está na tela, vai se aproximando
      devagar. O que sai fica parado enquanto some e só volta ao tamanho normal depois de
      invisível, então nada dá salto.
