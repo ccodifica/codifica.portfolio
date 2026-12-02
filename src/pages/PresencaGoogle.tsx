@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, Search, Smartphone, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Search, Smartphone, Star } from "lucide-react";
 import BotaoAgua from "@/components/BotaoAgua";
 import { PaginaOferta, Secao, Cartao, BotaoWhatsapp, SeloBlackFriday } from "@/components/oferta/Base";
 import Equipe from "@/components/oferta/Equipe";
+import TituloElastico from "@/components/oferta/TituloElastico";
 import { registrar } from "@/lib/metricas";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PERGUNTAS, LINHA_RISCO, PRAZO_PREVIA, brl, precoAtual } from "@/config/oferta";
@@ -14,7 +14,6 @@ const P = precoAtual();
 // As 4 dúvidas que mais travam a decisão; o resto fica em /como-funciona
 const PERGUNTAS_LANDING = [0, 1, 2, 3].map((i) => PERGUNTAS[i]);
 import ProjetosFeitos from "@/components/oferta/ProjetosFeitos";
-import VitrineHero from "@/components/oferta/VitrineHero";
 
 const PROBLEMAS = [
   { icone: Search, texto: "Procuram o seu serviço no Google e encontram o concorrente." },
@@ -24,48 +23,36 @@ const PROBLEMAS = [
 
 const PresencaGoogle = () => (
   <PaginaOferta evento="visita_oferta">
-    {/* Topo */}
-    <Secao className="pt-6 md:pt-10 max-w-6xl">
-      <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-8 items-center">
-      <div>
+    {/* Topo: tudo no centro, sem imagem ao lado */}
+    <Secao className="pt-8 text-center md:pb-20 md:pt-14">
       {P.promo && (
-        <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/60 bg-amber-400/10 pl-1.5 pr-4 py-1.5 text-sm mb-5 shadow-[0_0_24px_rgba(251,191,36,0.15)]">
+        <p className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-amber-400/60 bg-amber-400/10 py-1.5 pl-1.5 pr-4 text-sm shadow-[0_0_24px_rgba(251,191,36,0.15)]">
           <SeloBlackFriday />
           <span className="text-amber-100">
             Site + Perfil do Google por <strong className="text-amber-300">{brl(P.pix)} no Pix</strong> até {P.ate}
           </span>
         </p>
       )}
-      <p className="mb-4 flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/10 py-1 pl-1 pr-3.5 text-sm font-semibold text-primary">
-        <span className="nav-produto-icone" aria-hidden>
-          <MapPin className="w-3.5 h-3.5" />
-        </span>
-        Site + Perfil do Google para negócios locais
-      </p>
-      <h1 className="hero-text text-4xl sm:text-5xl md:text-6xl leading-tight mb-6 max-w-3xl">
-        Quando procuram seu serviço no Google, encontram você?
-      </h1>
-      <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8">
+      <TituloElastico className="mb-8 md:mb-12" />
+      <p className="mx-auto mb-9 max-w-2xl text-balance text-lg text-muted-foreground md:text-xl">
         A Codifica monta o seu site, completa o seu Perfil do Google e cuida dos dois todo mês. Você vê uma prévia antes
         de pagar qualquer coisa.
       </p>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <Button asChild size="lg" className="rounded-xl font-semibold">
-          <Link to="/comecar" onClick={() => registrar("clique_comecar")}>
-            Quero ver a prévia do meu site
-            <ArrowRight className="w-5 h-5 ml-2" aria-hidden />
-          </Link>
-        </Button>
-        <Button asChild size="lg" variant="outline" className="rounded-xl">
-          <Link to="/como-funciona">Como funciona</Link>
-        </Button>
+      <div className="flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+        <BotaoAgua
+          variante="destaque"
+          to="/comecar"
+          rotulo="Quero ver a prévia do meu site"
+          onClick={() => registrar("clique_comecar")}
+        />
+        <Link
+          to="/como-funciona"
+          className="inline-flex h-12 items-center justify-center rounded-full border border-border px-6 text-[15px] font-semibold text-foreground/90 transition-colors duration-300 hover:border-foreground/30 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+        >
+          Como funciona
+        </Link>
       </div>
-      <p className="text-sm text-muted-foreground mt-4 max-w-xl">{LINHA_RISCO}</p>
-      </div>
-      <div>
-        <VitrineHero />
-      </div>
-      </div>
+      <p className="mx-auto mt-5 max-w-[30rem] text-balance text-sm text-muted-foreground">{LINHA_RISCO}</p>
     </Secao>
 
     {/* Problema */}
